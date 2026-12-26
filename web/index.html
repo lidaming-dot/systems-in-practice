@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="七个可交互的工程案例。用确定性重放观察故障、边界与恢复。">
+  <title>工程手记</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="#index" aria-label="工程手记，回到目录">
+      <svg viewBox="0 0 44 38" width="40" aria-hidden="true">
+        <path d="M2 26 23 17 42 26 21 36Z" fill="currentColor"/>
+        <path d="M2 19 23 10 42 19 21 29Z" fill="#91adbb"/>
+        <path d="M2 12 23 3 42 12 21 22Z" fill="#dc5237"/>
+        <path d="M21 12 23 3 42 12 21 22Z" fill="#b63a25"/>
+      </svg>
+      工程手记
+    </a>
+    <span lang="en">Systems in Practice</span>
+    <a href="#index" id="back" hidden>回到目录 <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <div id="catalog">
+      <div class="cover">
+        <p class="number">本机实验　/　合成数据</p>
+        <h1 tabindex="-1">出错的那一步</h1>
+        <figure id="plate" class="picture" aria-hidden="true"></figure>
+      </div>
+      <nav id="chapters" aria-label="七个工程实验"></nav>
+    </div>
+    <section id="case" aria-labelledby="question" hidden>
+      <header class="lead">
+        <div>
+          <p class="number" id="topic"></p>
+          <h1 tabindex="-1" id="question"></h1>
+        </div>
+        <figure class="picture" id="illustration" aria-hidden="true"></figure>
+      </header>
+      <p id="waiting" role="status" hidden>正在重放这一步…</p>
+      <div id="problem" role="alert" hidden>
+        <span id="reason"></span>
+        <button id="retry">重试</button>
+        <button id="restart">回到起点</button>
+      </div>
+      <div id="workbench">
+        <section class="current" aria-live="polite" aria-atomic="true">
+          <h2 id="phase" tabindex="-1">准备实验…</h2>
+          <p id="summary"></p>
+          <dl id="facts"></dl>
+        </section>
+        <section class="actions">
+          <div class="tools">
+            <h2>下一步</h2>
+            <button id="undo" type="button">退一步</button>
+            <button id="reset" type="button">重置</button>
+          </div>
+          <div id="moves" role="group" aria-label="可用操作"></div>
+          <h3>最近发生</h3>
+          <ol id="events"></ol>
+        </section>
+      </div>
+      <details id="route">
+        <summary>参考路径与命令</summary>
+        <div class="trail">
+          <div>
+            <p id="guide"></p>
+            <button class="pill" id="step">按参考路径走一步</button>
+            <button class="pill" id="sample">重放完整路径</button>
+          </div>
+          <div>
+            <h3>当前操作的命令行版本</h3>
+            <pre tabindex="0" id="command"></pre>
+            <p class="muted">在仓库根目录执行。命令只包含示例和动作编号。</p>
+          </div>
+        </div>
+      </details>
+      <nav class="next" aria-label="切换案例">
+        <a id="previous"></a>
+        <a id="next"></a>
+      </nav>
+    </section>
+    <noscript>浏览器需要 JavaScript。也可以在终端运行 python run.py list 查看案例。</noscript>
+  </main>
+  <footer><span>工程手记</span><span>Python 标准库　/　无需联网</span></footer>
+</body>
+</html>
